@@ -58,8 +58,7 @@ build() {
 
 check() {
   cd "$pkgname"
-  # https://github.com/trifectatechfoundation/sudo-rs/issues/708
-  cargo test --frozen -- --exact
+  cargo test --frozen
 }
 
 package() {
