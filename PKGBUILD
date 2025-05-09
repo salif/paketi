@@ -40,8 +40,8 @@ build() {
   cd "$pkgname"
   cargo build --release --frozen
 
-  # upstream uses a docker container to build man pages, this is roughly what
-  # it tries to do.
+  # Upstream uses a docker container to build man pages.
+  # This is roughly what it tries to do.
   out_dir=target/docs/man
   mkdir --parents --verbose "$out_dir"
   for man_file in docs/man/*.md; do
@@ -49,8 +49,7 @@ build() {
     pandoc --standalone --to man "$man_file" -o "$target_file"
   done
 
-  # Rename man files with a suffix -rs so we don't conflict with the sudo
-  # package
+  # Rename manpages with an -rs suffix so we don't conflict with sudo
   for man_file in "$out_dir/"*.{1,5,8}; do
     mv --verbose "$man_file" "${man_file%%.*}-rs.${man_file#*.}"
   done
