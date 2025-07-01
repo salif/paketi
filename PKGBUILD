@@ -3,7 +3,7 @@
 
 pkgname=sudo-rs
 pkgver=0.2.7
-pkgrel=1
+pkgrel=2
 pkgdesc="A memory-safe implementation of sudo and su"
 arch=('x86_64')
 url="https://github.com/trifectatechfoundation/sudo-rs"
@@ -23,6 +23,7 @@ checkdepends=(
 )
 optdepends=(
   "sudo: default configuration files"
+  "apparmor: apparmor support"
 )
 source=(git+https://github.com/trifectatechfoundation/sudo-rs.git#tag=v${pkgver}?signed)
 sha256sums=('bc2c158f95af7b8711b071c07846f9289c10cdd41db2d0abece555ca657da546')
@@ -35,12 +36,12 @@ prepare() {
 
 build() {
   cd "$pkgname"
-  cargo build --release --frozen
+  cargo build --release --frozen --features apparmor
 }
 
 check() {
   cd "$pkgname"
-  cargo test --frozen
+  cargo test --frozen --features apparmor
 }
 
 package() {
