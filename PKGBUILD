@@ -55,10 +55,6 @@ package() {
   install -Dm644 -t "$pkgdir/usr/share/licenses/$pkgname" LICENSE-*
   install -Dm644 -t "$pkgdir/usr/share/doc/$pkgname" CHANGELOG.md README.md SECURITY.md
 
-  for section in 1 5 8; do
-    install -d "$pkgdir/usr/share/man/man$section"
-  done
-
   # Rename man pages with an -rs suffix so we don't conflict with sudo
   install -Dm0644 docs/man/su.1.man "$pkgdir/usr/share/man/man1/su-rs.1"
   install -Dm0644 docs/man/sudo.8.man "$pkgdir/usr/share/man/man8/sudo-rs.8"
