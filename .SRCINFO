@@ -8,7 +8,6 @@ pkgbase = sudo-rs
 	checkdepends = procps-ng
 	makedepends = cargo
 	makedepends = git
-	makedepends = pandoc
 	depends = gcc-libs
 	depends = glibc
 	depends = pam

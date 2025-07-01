@@ -16,7 +16,6 @@ depends=(
 makedepends=(
   cargo
   git
-  pandoc
 )
 checkdepends=(
   # Not really needed directly, but the tests assume it exists
@@ -35,24 +34,8 @@ prepare() {
 }
 
 build() {
-  local man_file out_dir target_file section
-
   cd "$pkgname"
   cargo build --release --frozen
-
-  # Upstream uses a docker container to build man pages.
-  # This is roughly what it tries to do.
-  out_dir=target/docs/man
-  mkdir --parents --verbose "$out_dir"
-  for man_file in docs/man/*.md; do
-    target_file="$out_dir/$(basename "$man_file" .md)"
-    pandoc --standalone --to man "$man_file" -o "$target_file"
-  done
-
-  # Rename manpages with an -rs suffix so we don't conflict with sudo
-  for man_file in "$out_dir/"*.{1,5,8}; do
-    mv --verbose "$man_file" "${man_file%%.*}-rs.${man_file#*.}"
-  done
 }
 
 check() {
@@ -65,16 +48,22 @@ package() {
 
   cd "$pkgname"
 
-  install -vDm4755 target/release/sudo "$pkgdir/usr/bin/sudo-rs"
-  install -vDm4755 target/release/su "$pkgdir/usr/bin/su-rs"
-  install -vDm0755 target/release/visudo "$pkgdir/usr/bin/visudo-rs"
+  install -Dm4755 target/release/sudo "$pkgdir/usr/bin/sudo-rs"
+  install -Dm4755 target/release/su "$pkgdir/usr/bin/su-rs"
+  install -Dm0755 target/release/visudo "$pkgdir/usr/bin/visudo-rs"
 
-  install -vDm644 -t "$pkgdir/usr/share/licenses/$pkgname" LICENSE-*
-  install -vDm644 -t "$pkgdir/usr/share/doc/$pkgname" CHANGELOG.md README.md SECURITY.md
+  install -Dm644 -t "$pkgdir/usr/share/licenses/$pkgname" LICENSE-*
+  install -Dm644 -t "$pkgdir/usr/share/doc/$pkgname" CHANGELOG.md README.md SECURITY.md
 
   for section in 1 5 8; do
-    install -vDm644 -t "$pkgdir/usr/share/man/man$section" target/docs/man/*.$section
+    install -d "$pkgdir/usr/share/man/man$section"
   done
+
+  # Rename man pages with an -rs suffix so we don't conflict with sudo
+  install -Dm0644 docs/man/su.1.man "$pkgdir/usr/share/man/man1/su-rs.1"
+  install -Dm0644 docs/man/sudo.8.man "$pkgdir/usr/share/man/man8/sudo-rs.8"
+  install -Dm0644 docs/man/sudoers.5.man "$pkgdir/usr/share/man/man5/sudoers-rs.5"
+  install -Dm0644 docs/man/visudo.8.man "$pkgdir/usr/share/man/man8/visudo-rs.8"
 }
 
 # vim:set ts=2 sw=2 et:
