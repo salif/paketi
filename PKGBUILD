@@ -2,7 +2,7 @@
 # Maintainer: T.J. Townsend <blakkheim@archlinux.org>
 
 pkgname=sudo-rs
-pkgver=0.2.15
+pkgver=0.2.16
 pkgrel=1
 pkgdesc="A memory-safe implementation of sudo and su"
 arch=('x86_64')
@@ -26,7 +26,7 @@ optdepends=(
   "apparmor: apparmor support"
 )
 source=(git+https://github.com/trifectatechfoundation/sudo-rs.git#tag=v${pkgver}?signed)
-sha256sums=('0965affa2a629b7bdcfb94d554892843a5cd3f3df20acaef49ee3a34cf6c7792')
+sha256sums=('79625056897d7220b896e1ea33f630e0f865397dc346d24920fd2c71e99756b9')
 validpgpkeys=(C2E4CAC4B12225DE1C3BB1C9289D082003D01E95) # Marc Schoolderman
 
 prepare() {
