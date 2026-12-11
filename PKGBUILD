@@ -27,7 +27,8 @@ optdepends=(
 )
 source=(git+https://github.com/trifectatechfoundation/sudo-rs.git#tag=v${pkgver}?signed)
 sha256sums=('79625056897d7220b896e1ea33f630e0f865397dc346d24920fd2c71e99756b9')
-validpgpkeys=(C2E4CAC4B12225DE1C3BB1C9289D082003D01E95) # Marc Schoolderman
+#validpgpkeys=(C2E4CAC4B12225DE1C3BB1C9289D082003D01E95) # Marc Schoolderman
+validpgpkeys=(48B25385D023AAED492E2F2A58E84D55B9273EC7) # Marc Schoolderman
 
 prepare() {
   cd "$pkgname"
